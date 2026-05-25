@@ -23,6 +23,7 @@ ext {
     llvm4jVersion = '0.1.2-SNAPSHOT'
     junitVersion = '5.10.2'
     guavaVersion = '33.4.3-jre'
+    llvmPlatformVersion = '13.0.1-1.5.7'
     studentId = '24xxxxxxx'
 }
 
@@ -31,6 +32,7 @@ dependencies {
     implementation "org.antlr:antlr4-runtime:${antlrVersion}"
     implementation "com.github.chaos-warzh:llvm4j:${llvm4jVersion}"
     implementation "com.google.guava:guava:${guavaVersion}"
+    implementation "org.bytedeco:llvm-platform:${llvmPlatformVersion}"
     testImplementation platform("org.junit:junit-bom:${junitVersion}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -217,4 +219,9 @@ def traceTestCommit = tasks.register('traceTestCommit') {
 tasks.named('test') {
     dependsOn traceTestCommit
     useJUnitPlatform()
+
+    def singleCase = System.getProperty('case')
+    if (singleCase != null) {
+        systemProperty 'case', singleCase
+    }
 }
