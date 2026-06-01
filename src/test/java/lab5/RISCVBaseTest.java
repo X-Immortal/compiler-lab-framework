@@ -3,7 +3,7 @@ package lab5;
 import common.BaseTest;
 import common.TestMethod;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,7 +22,7 @@ public abstract class RISCVBaseTest extends BaseTest {
       "Store instructions executed: (\\d+)";
   protected static final double MEM_ACC_LIMIT_RATE = 1.5;
 
-  @BeforeAll
+  @BeforeEach
   public void buildOutputDir() throws IOException {
     Files.createDirectories(OUTPUT_DIR);
   }

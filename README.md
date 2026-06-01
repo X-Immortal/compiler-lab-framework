@@ -150,6 +150,7 @@ src/main/java/Main.java
 - `TypeChecker.check(args)` 对应 `lab3`
 - `LLVMIRHelper.handle(args)` 对应 `lab4`
 - `RISCVHelper.handle(args)` 对应 `lab5`
+- `OptHelper.handle(args)` 对应 `lab6`
 
 也就是说，平时做哪一阶段实验，就把 `Main` 切到对应入口。
 
@@ -253,16 +254,27 @@ src/main/java/Main.java
 `scripts/` 目录里放的是辅助生成参考输出的脚本，主要用于维护测试集：
 
 - `scripts/llvm-gen.sh`：把 `.sy` 临时当作 C 源文件交给 `clang`，生成并规范化 `.ll` 参考输出
+- `scripts/llvm-opt-gen.sh`：调用 `clang` 和 `opt` 生成优化后的 `.ll` 参考输出，需要先指定优化模式
 - `scripts/riscv32-gen.sh`：调用 `riscv64-linux-gnu-gcc` 生成 RV32 汇编，并规范化 `.s` 参考输出
+
+`llvm-opt-gen.sh` 支持的优化模式有：
+
+- `constprop`：只做常量传播优化
+- `unused`：常量传播和未使用变量消除
+- `deadcode`：常量传播、未使用变量消除和死代码消除
+- `all`：循环迭代执行前三类优化
+
+对于 `llvm-opt-gen.sh`，输入 `.sy` 时生成同名 `.ll`，输入 `.ll` 时生成 `.opt.ll`。
 
 例如：
 
 ```bash
 bash scripts/llvm-gen.sh src/test/test-sets/lab4/test1.sy
+bash scripts/llvm-opt-gen.sh constprop src/test/test-sets/lab6/part1/test1.sy
 bash scripts/riscv32-gen.sh src/test/test-sets/lab5/test1.sy
 ```
 
-这些脚本会在输入文件同目录生成同名参考输出。它们只用于维护测试数据，不参与 `make submit` 的提交流程。
+这些脚本会在输入文件同目录生成对应的参考输出。它们只用于维护测试数据，不参与 `make submit` 的提交流程。
 
 ### 过滤单个样例
 

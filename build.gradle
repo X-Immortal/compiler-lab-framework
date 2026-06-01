@@ -31,10 +31,10 @@ dependencies {
     antlr "org.antlr:antlr4:${antlrVersion}"
     implementation "org.antlr:antlr4-runtime:${antlrVersion}"
     implementation "com.github.chaos-warzh:llvm4j:${llvm4jVersion}"
-    implementation "com.google.guava:guava:${guavaVersion}"
     implementation "org.bytedeco:llvm-platform:${llvmPlatformVersion}"
     testImplementation platform("org.junit:junit-bom:${junitVersion}")
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation "com.google.guava:guava:${guavaVersion}"
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 

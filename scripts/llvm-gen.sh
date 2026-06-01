@@ -44,4 +44,5 @@ for f in "$@"; do
     clang -w -S -emit-llvm -fno-discard-value-names -O0 -g0 "$c_file" -o "$ll_file"
     normalize_llvm_ir "$ll_file"
     rm -f "$c_file"
+    echo "generated $ll_file"
 done

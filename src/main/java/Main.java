@@ -8,5 +8,6 @@ public class Main {
 //    TypeChecker.check(args);                // lab3
 //    LLVMIRHelper.handle(args);              // lab4
 //    RISCVHelper.handle(args);               // lab5
+//    OptHelper.handle(args);                 // lab6
   }
 }

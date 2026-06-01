@@ -64,4 +64,5 @@ for f in "$@"; do
         "$c_file" -o "$s_file"
     normalize_riscv_asm "$s_file"
     rm -f "$c_file"
+    echo "generated $s_file"
 done
