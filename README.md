@@ -22,10 +22,12 @@ cp -r /path/to/origin-Lab/.git ./
 
 ### 2. 修改学号与姓名
 
-同步修改两处（分别对应 `make` 和 Gradle 两条路径的 git trace）：
+只需修改 `Makefile.git` 中的 `STUID` 和 `STUNAME`（`build.gradle` 会自动从 `Makefile.git` 读取 `STUID`）：
 
-- `Makefile.git`：`STUID`、`STUNAME`
-- `build.gradle`：`studentId`
+```makefile
+STUID = 你的学号
+STUNAME = 你的姓名
+```
 
 ### 3. 生成 ANTLR 代码
 
