@@ -7,6 +7,7 @@ NJU 编译原理课程实验（`lab1`–`lab6`）的增强版开发框架：保�
 - **Gradle + IDEA 开发支持**：直接用 IDEA 导入 `build.gradle` 即可开发和调试，ANTLR 代码生成（按 `Lexer -> Parser` 顺序）以及 `llvm4j`、`JUnit 5` 等依赖均由 Gradle 自动管理。
 - **兼容课程 git trace**：用 Gradle 运行或跑测试时会自动触发 `traceCompile` / `traceTestCommit`，写入与原 `Makefile.git` 相同格式的 `> make` / `> test` 记录。
 - **内置测试与参考输出脚本**：整理了 `lab1`–`lab6` 常用测试集（`src/test/test-sets/`），内置 `rars.jar` 执行 RISC-V 测试，并提供 `scripts/` 脚本自动生成 `.ll` / `.opt.ll` / `.s` 预期输出；往对应测试目录放入新的 `.sy` 和预期文件即可直接参与测试。
+- **白名单 `.gitignore`**：原仓库仅用黑名单忽略 `/classes`、`/out` 等目录，一旦引入 Gradle / 测试 / 脚本就会被 `Makefile.git` 的 `git add -A` 全部提交；这里改成了仅放行课程提交所需文件的白名单，本地怎么扩展工具链都不会污染课程 Git 历史。
 
 ## 快速上手
 
