@@ -88,4 +88,4 @@ bash scripts/riscv32-gen.sh src/test/test-sets/lab5/test1.sy
 
 - `SysYLexer.g4` 和 `SysYParser.g4` 顶部的 `@header { package SysY; }` 不要删，否则 `src/main/java/lab*/` 包内代码找不到生成的类。
 - `build/generated-src/antlr/main/` 下是自动生成的源码，不要手动编辑。
-- 本框架新增的 `scripts/` 和 `src/test/` 默认在课程 `.gitignore` 白名单之外，不会影响 `make submit` 提交。
+- 本框架新增的 `scripts/` 和 `src/test/` 默认在本框架 `.gitignore` 白名单之外，不会影响 `make submit` 提交。
