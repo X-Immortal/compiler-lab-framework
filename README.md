@@ -20,9 +20,9 @@ rm -rf .git
 cp -r /path/to/origin-Lab/.git ./
 ```
 
-### 2. 修改学号与姓名
+### 2. 配置学号与姓名
 
-只需修改 `Makefile.git` 中的 `STUID` 和 `STUNAME`（`build.gradle` 会自动从 `Makefile.git` 读取 `STUID`）：
+在 `Makefile.git` 中填写自己的学号和姓名（`make` 与 Gradle 共用同一份配置）：
 
 ```makefile
 STUID = 你的学号
@@ -90,4 +90,4 @@ bash scripts/riscv32-gen.sh src/test/test-sets/lab5/test1.sy
 
 - `SysYLexer.g4` 和 `SysYParser.g4` 顶部的 `@header { package SysY; }` 不要删，否则 `src/main/java/lab*/` 包内代码找不到生成的类。
 - `build/generated-src/antlr/main/` 下是自动生成的源码，不要手动编辑。
-- 本框架新增的 `scripts/` 和 `src/test/` 默认在本框架 `.gitignore` 白名单之外，不会影响 `make submit` 提交。
+- 替换 `.git` 时保留本框架的 `.gitignore` 即可，`scripts/`、`src/test/` 等附加目录不在白名单内，不会混入 `make submit`。
